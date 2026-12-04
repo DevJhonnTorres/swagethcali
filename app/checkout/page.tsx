@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { useCart } from '@/app/contexts/CartContext';
-import { ArrowLeft, CreditCard, Wallet, Loader2, CheckCircle2 } from 'lucide-react';
+import { ArrowLeftIcon, CheckCircleIcon, CreditCardIcon, SyncIcon, XCircleIcon, ZapIcon } from '@primer/octicons-react';
+import { PageHeader } from '@/components/ui';
 import Link from 'next/link';
 // Base Pay SDK (real payments)
 import { pay } from '@base-org/account';
@@ -406,11 +407,10 @@ export default function CheckoutPage() {
 
   if (cart.items.length === 0) {
     return (
-      <div className="min-h-screen bg-brand-black flex items-center justify-center relative">
-        <div className="cyber-grid"></div>
+      <div className="min-h-screen bg-white flex items-center justify-center relative">
         <div className="text-center max-w-md mx-auto px-4 relative z-10">
-          <h1 className="text-3xl font-heading font-bold text-cyber-blue mb-4">No hay productos en tu carrito</h1>
-          <p className="text-text-secondary mb-8">
+          <h1 className="text-3xl font-heading font-medium text-ink mb-4">No hay productos en tu carrito</h1>
+          <p className="text-muted mb-8">
             Agrega algunos productos antes de proceder al pago
           </p>
           <Link
@@ -418,7 +418,7 @@ export default function CheckoutPage() {
             className="btn-primary inline-flex items-center space-x-2"
           >
             <span>Explorar Catálogo</span>
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeftIcon size={20} />
           </Link>
         </div>
       </div>
@@ -426,59 +426,57 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="min-h-screen bg-brand-black relative">
-      <div className="cyber-grid"></div>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
-        {/* Header */}
-        <div className="mb-8">
-          <Link
-            href="/cart"
-            className="inline-flex items-center space-x-2 text-cyber-blue hover:text-cyber-purple mb-4 transition-colors"
-          >
-            <ArrowLeft className="w-5 h-5" />
-            <span>Volver al carrito</span>
-          </Link>
-          <h1 className="text-4xl font-heading font-bold text-white glitch" data-text="Finalizar Compra">Finalizar Compra</h1>
-          <p className="text-xl text-text-secondary">
-            Completa tu pedido de productos ETH Cali
-          </p>
-        </div>
+    <div className="min-h-screen bg-white relative">
+      <PageHeader
+        eyebrow="Checkout"
+        title="Finalizar"
+        titleItalic="compra."
+        subtitle="Completa tu pedido de productos ETH Cali"
+      />
+      <div className="mx-auto max-w-[1200px] px-5 py-10 md:px-12 md:py-14">
+        <Link
+          href="/cart"
+          className="mb-8 inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.2em] text-label no-underline transition-colors hover:text-ink"
+        >
+          <ArrowLeftIcon size={14} />
+          <span>Volver al carrito</span>
+        </Link>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Checkout Form */}
           <div className="lg:col-span-2">
             {/* Contact Information Form */}
             {!showPayment && (
-              <div className="bg-bg-card/80 backdrop-blur-sm rounded-xl shadow-lg border border-eth-gray/30 p-6 mb-6">
-                <h2 className="text-xl font-heading font-semibold text-cyber-blue mb-6">
+              <div className="bg-white  rounded-xl  border border-line p-6 mb-6">
+                <h2 className="text-xl font-heading font-semibold text-ink mb-6">
                   Información de Contacto y Envío
                 </h2>
 
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-text-secondary mb-2">
+                      <label className="block text-sm font-medium text-muted mb-2">
                         Nombre Completo *
                       </label>
                       <input
                         type="text"
                         value={contactInfo.name}
                         onChange={(e) => setContactInfo({ ...contactInfo, name: e.target.value })}
-                        className="w-full px-4 py-2 bg-bg-card/50 border border-eth-gray/30 rounded-lg text-white placeholder-text-secondary focus:outline-none focus:border-cyber-blue focus:ring-2 focus:ring-cyber-blue/20"
+                        className="w-full px-4 py-2 bg-white border border-line rounded-lg text-ink placeholder-dim focus:outline-none focus:border-ink focus:ring-2 focus:ring-ink/20/20"
                         placeholder="Tu nombre"
                         required
                       />
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-text-secondary mb-2">
+                      <label className="block text-sm font-medium text-muted mb-2">
                         Email *
                       </label>
                       <input
                         type="email"
                         value={contactInfo.email}
                         onChange={(e) => setContactInfo({ ...contactInfo, email: e.target.value })}
-                        className="w-full px-4 py-2 bg-bg-card/50 border border-eth-gray/30 rounded-lg text-white placeholder-text-secondary focus:outline-none focus:border-cyber-blue focus:ring-2 focus:ring-cyber-blue/20"
+                        className="w-full px-4 py-2 bg-white border border-line rounded-lg text-ink placeholder-dim focus:outline-none focus:border-ink focus:ring-2 focus:ring-ink/20/20"
                         placeholder="tu@email.com"
                         required
                       />
@@ -486,28 +484,28 @@ export default function CheckoutPage() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-text-secondary mb-2">
+                    <label className="block text-sm font-medium text-muted mb-2">
                       Teléfono *
                     </label>
                     <input
                       type="tel"
                       value={contactInfo.phone}
                       onChange={(e) => setContactInfo({ ...contactInfo, phone: e.target.value })}
-                      className="w-full px-4 py-2 bg-bg-card/50 border border-eth-gray/30 rounded-lg text-white placeholder-text-secondary focus:outline-none focus:border-cyber-blue focus:ring-2 focus:ring-cyber-blue/20"
+                      className="w-full px-4 py-2 bg-white border border-line rounded-lg text-ink placeholder-dim focus:outline-none focus:border-ink focus:ring-2 focus:ring-ink/20/20"
                       placeholder="+57 300 123 4567"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-text-secondary mb-2">
+                    <label className="block text-sm font-medium text-muted mb-2">
                       Dirección *
                     </label>
                     <input
                       type="text"
                       value={contactInfo.address}
                       onChange={(e) => setContactInfo({ ...contactInfo, address: e.target.value })}
-                      className="w-full px-4 py-2 bg-bg-card/50 border border-eth-gray/30 rounded-lg text-white placeholder-text-secondary focus:outline-none focus:border-cyber-blue focus:ring-2 focus:ring-cyber-blue/20"
+                      className="w-full px-4 py-2 bg-white border border-line rounded-lg text-ink placeholder-dim focus:outline-none focus:border-ink focus:ring-2 focus:ring-ink/20/20"
                       placeholder="Calle 123 #45-67"
                       required
                     />
@@ -515,28 +513,28 @@ export default function CheckoutPage() {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-text-secondary mb-2">
+                      <label className="block text-sm font-medium text-muted mb-2">
                         Ciudad *
                       </label>
                       <input
                         type="text"
                         value={contactInfo.city}
                         onChange={(e) => setContactInfo({ ...contactInfo, city: e.target.value })}
-                        className="w-full px-4 py-2 bg-bg-card/50 border border-eth-gray/30 rounded-lg text-white placeholder-text-secondary focus:outline-none focus:border-cyber-blue focus:ring-2 focus:ring-cyber-blue/20"
+                        className="w-full px-4 py-2 bg-white border border-line rounded-lg text-ink placeholder-dim focus:outline-none focus:border-ink focus:ring-2 focus:ring-ink/20/20"
                         placeholder="Cali"
                         required
                       />
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-text-secondary mb-2">
+                      <label className="block text-sm font-medium text-muted mb-2">
                         País *
                       </label>
                       <input
                         type="text"
                         value={contactInfo.country}
                         onChange={(e) => setContactInfo({ ...contactInfo, country: e.target.value })}
-                        className="w-full px-4 py-2 bg-bg-card/50 border border-eth-gray/30 rounded-lg text-white placeholder-text-secondary focus:outline-none focus:border-cyber-blue focus:ring-2 focus:ring-cyber-blue/20"
+                        className="w-full px-4 py-2 bg-white border border-line rounded-lg text-ink placeholder-dim focus:outline-none focus:border-ink focus:ring-2 focus:ring-ink/20/20"
                         placeholder="Colombia"
                         required
                       />
@@ -559,29 +557,29 @@ export default function CheckoutPage() {
 
             {/* Payment Method Selection */}
             {showPayment && (
-              <div className="bg-bg-card/80 backdrop-blur-sm rounded-xl shadow-lg border border-eth-gray/30 p-6 mb-6">
+              <div className="bg-white  rounded-xl  border border-line p-6 mb-6">
                 <button
                   onClick={() => setShowPayment(false)}
-                  className="text-cyber-blue hover:text-cyber-purple mb-4 inline-flex items-center space-x-2"
+                  className="text-ink hover:text-blue mb-4 inline-flex items-center space-x-2"
                 >
-                  <ArrowLeft className="w-4 h-4" />
+                  <ArrowLeftIcon size={16} />
                   <span>Volver a información de contacto</span>
                 </button>
 
-                <h2 className="text-xl font-heading font-semibold text-cyber-blue mb-6">
+                <h2 className="text-xl font-heading font-semibold text-ink mb-6">
                   Información de Pago
                 </h2>
 
-                <div className="mb-6 p-4 bg-cyber-blue/10 border border-cyber-blue/30 rounded-lg">
-                  <h3 className="font-medium text-white mb-2">Enviar a:</h3>
-                  <p className="text-text-secondary">{contactInfo.name}</p>
-                  <p className="text-text-secondary">{contactInfo.email}</p>
-                  <p className="text-text-secondary">{contactInfo.address}, {contactInfo.city}, {contactInfo.country}</p>
+                <div className="mb-6 p-4 bg-surface border border-line rounded-lg">
+                  <h3 className="font-medium text-ink mb-2">Enviar a:</h3>
+                  <p className="text-muted">{contactInfo.name}</p>
+                  <p className="text-muted">{contactInfo.email}</p>
+                  <p className="text-muted">{contactInfo.address}, {contactInfo.city}, {contactInfo.country}</p>
                 </div>
 
                 {/* Payment Method Selection */}
                 <div className="mb-8">
-                  <h3 className="text-lg font-heading font-medium text-white mb-4">
+                  <h3 className="text-lg font-heading font-medium text-ink mb-4">
                     Método de Pago
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -589,15 +587,15 @@ export default function CheckoutPage() {
                       onClick={() => setPaymentMethod('crypto')}
                       className={`p-4 border-2 rounded-lg transition-all ${
                         paymentMethod === 'crypto'
-                          ? 'border-cyber-blue bg-cyber-blue/20 shadow-lg shadow-cyber-blue/20'
-                          : 'border-eth-gray/30 hover:border-cyber-blue/50 bg-bg-card/50'
+                          ? 'border-ink bg-surface '
+                          : 'border-line hover:border-ink bg-white'
                       }`}
                     >
                       <div className="flex items-center space-x-3">
-                        <Wallet className={`w-6 h-6 ${paymentMethod === 'crypto' ? 'text-cyber-blue' : 'text-cyber-purple'}`} />
+                        <ZapIcon size={24} className={paymentMethod === 'crypto' ? 'text-ink' : 'text-dim'} />
                         <div className="text-left">
-                          <div className={`font-medium ${paymentMethod === 'crypto' ? 'text-white' : 'text-text-secondary'}`}>Base Pay</div>
-                          <div className="text-sm text-text-secondary">USDC on Base</div>
+                          <div className={`font-medium ${paymentMethod === 'crypto' ? 'text-ink' : 'text-muted'}`}>Base Pay</div>
+                          <div className="text-sm text-muted">USDC on Base</div>
                         </div>
                       </div>
                     </button>
@@ -606,15 +604,15 @@ export default function CheckoutPage() {
                       onClick={() => setPaymentMethod('wompi')}
                       className={`p-4 border-2 rounded-lg transition-all ${
                         paymentMethod === 'wompi'
-                          ? 'border-cyber-blue bg-cyber-blue/20 shadow-lg shadow-cyber-blue/20'
-                          : 'border-eth-gray/30 hover:border-cyber-blue/50 bg-bg-card/50'
+                          ? 'border-ink bg-surface '
+                          : 'border-line hover:border-ink bg-white'
                       }`}
                     >
                       <div className="flex items-center space-x-3">
-                        <CreditCard className={`w-6 h-6 ${paymentMethod === 'wompi' ? 'text-cyber-blue' : 'text-eth-gray'}`} />
+                        <CreditCardIcon size={24} className={paymentMethod === 'wompi' ? 'text-ink' : 'text-dim'} />
                         <div className="text-left">
-                          <div className={`font-medium ${paymentMethod === 'wompi' ? 'text-white' : 'text-text-secondary'}`}>Tarjeta (Wompi)</div>
-                          <div className="text-sm text-text-secondary">Pago en COP</div>
+                          <div className={`font-medium ${paymentMethod === 'wompi' ? 'text-ink' : 'text-muted'}`}>Tarjeta (Wompi)</div>
+                          <div className="text-sm text-muted">Pago en COP</div>
                         </div>
                       </div>
                     </button>
@@ -624,31 +622,31 @@ export default function CheckoutPage() {
                 {/* Crypto Payment */}
                 {paymentMethod === 'crypto' && (
                   <div className="space-y-6">
-                    <div className="bg-cyber-blue/10 border border-cyber-blue/30 rounded-lg p-6">
-                      <h4 className="font-heading text-lg text-cyber-blue mb-3 flex items-center gap-2">
-                        <Wallet className="w-5 h-5" />
+                    <div className="bg-surface border border-line rounded-lg p-6">
+                      <h4 className="font-heading text-lg text-ink mb-3 flex items-center gap-2">
+                        <ZapIcon size={20} />
                         Base Pay - USDC
                       </h4>
-                      <p className="text-text-secondary mb-4">
+                      <p className="text-muted mb-4">
                         Pago con USDC en Base. Confirma en menos de 2 segundos. Sin tarjetas ni comisiones adicionales.
                       </p>
                       
-                      <div className="space-y-2 text-sm bg-bg-card/50 p-4 rounded border border-eth-gray/20">
+                      <div className="space-y-2 text-sm bg-white p-4 rounded border border-line">
                         <div className="flex justify-between items-center">
-                          <span className="text-text-secondary">Red:</span>
-                          <span className="font-medium text-cyber-blue">Base Network</span>
+                          <span className="text-muted">Red:</span>
+                          <span className="font-medium text-ink">Base Network</span>
                         </div>
                         <div className="flex justify-between items-center">
-                          <span className="text-text-secondary">Token:</span>
-                          <span className="font-medium text-cyber-blue">USDC</span>
+                          <span className="text-muted">Token:</span>
+                          <span className="font-medium text-ink">USDC</span>
                         </div>
                         <div className="flex justify-between items-center">
-                          <span className="text-text-secondary">Tiempo:</span>
-                          <span className="font-medium text-cyber-green">~2 segundos</span>
+                          <span className="text-muted">Tiempo:</span>
+                          <span className="font-medium text-ok">~2 segundos</span>
                         </div>
                         <div className="flex justify-between items-center">
-                          <span className="text-text-secondary">Gas:</span>
-                          <span className="font-medium text-cyber-green">Patrocinado</span>
+                          <span className="text-muted">Gas:</span>
+                          <span className="font-medium text-ok">Patrocinado</span>
                         </div>
                       </div>
                     </div>
@@ -657,16 +655,16 @@ export default function CheckoutPage() {
                   <button
                     onClick={handleBasePayPayment}
                     disabled={isProcessing}
-                    className="w-full relative bg-gradient-to-r from-cyber-blue to-cyber-purple hover:from-cyber-purple hover:to-cyber-blue disabled:from-eth-gray disabled:to-eth-gray text-white font-heading uppercase py-4 px-6 rounded-lg transition-all duration-300 border border-cyber-blue/50 disabled:border-eth-gray/30 shadow-lg hover:shadow-cyber-blue/50"
+                    className="w-full relative bg-ink hover:bg-[#262626] disabled:bg-dim text-white font-heading  py-4 px-6 rounded-lg transition-all duration-300 border border-line disabled:border-line  "
                   >
                     {isProcessing ? (
                       <div className="flex items-center justify-center gap-2">
-                        <Loader2 className="w-5 h-5 animate-spin" />
+                        <SyncIcon size={20} className="animate-spin" />
                         <span>{paymentStatus || 'Procesando...'}</span>
                       </div>
                     ) : (
                       <div className="flex items-center justify-center gap-2">
-                        <Wallet className="w-5 h-5" />
+                        <ZapIcon size={20} />
                         <span>Pagar con Base Pay</span>
                       </div>
                     )}
@@ -676,18 +674,18 @@ export default function CheckoutPage() {
                   {paymentStatus && (
                     <div className={`p-4 rounded-lg border ${
                       paymentStatus.includes('Error') 
-                        ? 'bg-red-500/10 border-red-500/30 text-red-400' 
+                        ? 'bg-red-50 border-red-200 text-red-700' 
                         : paymentStatus.includes('completado')
-                        ? 'bg-cyber-green/10 border-cyber-green/30 text-cyber-green'
-                        : 'bg-cyber-blue/10 border-cyber-blue/30 text-cyber-blue'
+                        ? 'bg-surface border-line text-ok'
+                        : 'bg-surface border-line text-ink'
                     }`}>
                       <div className="flex items-center gap-2">
                         {paymentStatus.includes('Error') ? (
-                          <span className="text-red-400">✗</span>
+                          <XCircleIcon size={16} />
                         ) : paymentStatus.includes('completado') ? (
-                          <CheckCircle2 className="w-5 h-5" />
+                          <CheckCircleIcon size={20} />
                         ) : (
-                          <Loader2 className="w-5 h-5 animate-spin" />
+                          <SyncIcon size={20} className="animate-spin" />
                         )}
                         <span className="font-medium">{paymentStatus}</span>
                       </div>
@@ -696,7 +694,7 @@ export default function CheckoutPage() {
                           href={`https://basescan.org/tx/${txHash}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-sm text-cyber-blue hover:text-cyber-purple mt-2 block"
+                          className="text-sm text-ink hover:text-blue mt-2 block"
                         >
                           Ver transacción en BaseScan →
                         </a>
@@ -709,32 +707,32 @@ export default function CheckoutPage() {
               {/* Wompi Payment */}
                 {paymentMethod === 'wompi' && (
                   <div className="space-y-6">
-                    <div className="bg-cyber-purple/10 border border-cyber-purple/30 rounded-lg p-6">
-                      <h4 className="font-heading text-lg text-cyber-purple mb-3 flex items-center gap-2">
-                        <CreditCard className="w-5 h-5" />
+                    <div className="bg-surface border border-line rounded-lg p-6">
+                      <h4 className="font-heading text-lg text-ink mb-3 flex items-center gap-2">
+                        <CreditCardIcon size={20} />
                         Wompi - Tarjeta de Crédito/Débito
                       </h4>
-                      <p className="text-text-secondary mb-4">
+                      <p className="text-muted mb-4">
                         Pago seguro con tarjeta de crédito o débito en pesos colombianos (COP). 
                         Aceptamos todas las tarjetas principales.
                       </p>
                       
-                      <div className="space-y-2 text-sm bg-bg-card/50 p-4 rounded border border-eth-gray/20">
+                      <div className="space-y-2 text-sm bg-white p-4 rounded border border-line">
                         <div className="flex justify-between items-center">
-                          <span className="text-text-secondary">Moneda:</span>
-                          <span className="font-medium text-cyber-purple">COP (Pesos)</span>
+                          <span className="text-muted">Moneda:</span>
+                          <span className="font-medium text-ink">COP (Pesos)</span>
                         </div>
                         <div className="flex justify-between items-center">
-                          <span className="text-text-secondary">Métodos:</span>
-                          <span className="font-medium text-cyber-purple">Tarjeta, PSE, Nequi</span>
+                          <span className="text-muted">Métodos:</span>
+                          <span className="font-medium text-ink">Tarjeta, PSE, Nequi</span>
                         </div>
                         <div className="flex justify-between items-center">
-                          <span className="text-text-secondary">Seguridad:</span>
-                          <span className="font-medium text-cyber-green">PCI DSS</span>
+                          <span className="text-muted">Seguridad:</span>
+                          <span className="font-medium text-ok">PCI DSS</span>
                         </div>
                         <div className="flex justify-between items-center">
-                          <span className="text-text-secondary">Tiempo:</span>
-                          <span className="font-medium text-cyber-green">Inmediato</span>
+                          <span className="text-muted">Tiempo:</span>
+                          <span className="font-medium text-ok">Inmediato</span>
                         </div>
                       </div>
                     </div>
@@ -743,16 +741,16 @@ export default function CheckoutPage() {
                     <button
                       onClick={handleWompiPayment}
                       disabled={isProcessing}
-                      className="w-full relative bg-gradient-to-r from-cyber-purple to-cyber-blue hover:from-cyber-blue hover:to-cyber-purple disabled:from-eth-gray disabled:to-eth-gray text-white font-heading uppercase py-4 px-6 rounded-lg transition-all duration-300 border border-cyber-purple/50 disabled:border-eth-gray/30 shadow-lg hover:shadow-cyber-purple/50"
+                      className="w-full relative bg-ink hover:bg-[#262626] disabled:bg-dim text-white font-heading  py-4 px-6 rounded-lg transition-all duration-300 border border-line disabled:border-line  "
                     >
                       {isProcessing ? (
                         <div className="flex items-center justify-center gap-2">
-                          <Loader2 className="w-5 h-5 animate-spin" />
+                          <SyncIcon size={20} className="animate-spin" />
                           <span>{paymentStatus || 'Creando link de pago...'}</span>
                         </div>
                       ) : (
                         <div className="flex items-center justify-center gap-2">
-                          <CreditCard className="w-5 h-5" />
+                          <CreditCardIcon size={20} />
                           <span>Pagar con Tarjeta (Wompi)</span>
                         </div>
                       )}
@@ -762,18 +760,18 @@ export default function CheckoutPage() {
                     {paymentStatus && (
                       <div className={`p-4 rounded-lg border ${
                         paymentStatus.includes('Error') 
-                          ? 'bg-red-500/10 border-red-500/30 text-red-400' 
+                          ? 'bg-red-50 border-red-200 text-red-700' 
                           : paymentStatus.includes('Redirigiendo')
-                          ? 'bg-cyber-green/10 border-cyber-green/30 text-cyber-green'
-                          : 'bg-cyber-purple/10 border-cyber-purple/30 text-cyber-purple'
+                          ? 'bg-surface border-line text-ok'
+                          : 'bg-surface border-line text-ink'
                       }`}>
                         <div className="flex items-center gap-2">
                           {paymentStatus.includes('Error') ? (
-                            <span className="text-red-400">✗</span>
+                            <XCircleIcon size={16} />
                           ) : paymentStatus.includes('Redirigiendo') ? (
-                            <CheckCircle2 className="w-5 h-5" />
+                            <CheckCircleIcon size={20} />
                           ) : (
-                            <Loader2 className="w-5 h-5 animate-spin" />
+                            <SyncIcon size={20} className="animate-spin" />
                           )}
                           <span className="font-medium">{paymentStatus}</span>
                         </div>
@@ -787,58 +785,58 @@ export default function CheckoutPage() {
 
           {/* Order Summary */}
           <div className="lg:col-span-1">
-            <div className="bg-bg-card/80 backdrop-blur-sm rounded-xl shadow-lg border border-eth-gray/30 p-6 sticky top-4">
-              <h3 className="text-lg font-heading font-semibold text-cyber-blue mb-4">
+            <div className="bg-white  rounded-xl  border border-line p-6 sticky top-4">
+              <h3 className="text-lg font-heading font-semibold text-ink mb-4">
                 Resumen del Pedido
               </h3>
 
               <div className="space-y-3 mb-6">
                 {/* Subtotal */}
                 <div className="flex justify-between items-center">
-                  <span className="text-text-secondary">Subtotal</span>
-                  <span className="font-medium text-white">{formatPrice(cart.total)}</span>
+                  <span className="text-muted">Subtotal</span>
+                  <span className="font-medium text-ink">{formatPrice(cart.total)}</span>
                 </div>
 
                 {/* Shipping */}
                 <div className="flex justify-between items-center">
-                  <span className="text-text-secondary">Envío</span>
+                  <span className="text-muted">Envío</span>
                   <span className="font-medium">
                     {(cart.total / 100) > 200 ? (
-                      <span className="text-cyber-green">Gratis</span>
+                      <span className="text-ok">Gratis</span>
                     ) : (
-                      <span className="text-white">{formatPrice(1500)}</span>
+                      <span className="text-ink">{formatPrice(1500)}</span>
                     )}
                   </span>
                 </div>
 
                 {/* Tax */}
                 <div className="flex justify-between items-center">
-                  <span className="text-text-secondary">Tax</span>
-                  <span className="font-medium text-white">{formatPrice(Math.round(cart.total * 0.19))}</span>
+                  <span className="text-muted">Tax</span>
+                  <span className="font-medium text-ink">{formatPrice(Math.round(cart.total * 0.19))}</span>
                 </div>
 
                 {/* Divider */}
-                <div className="border-t border-eth-gray/30 my-3"></div>
+                <div className="border-t border-line my-3"></div>
 
                 {/* Total */}
-                <div className="flex justify-between text-xl font-heading font-bold">
-                  <span className="text-white">Total</span>
-                  <span className="text-cyber-blue">{formatPrice(cart.total + ((cart.total / 100) > 200 ? 0 : 1500) + Math.round(cart.total * 0.19))}</span>
+                <div className="flex justify-between text-xl font-heading font-medium">
+                  <span className="text-ink">Total</span>
+                  <span className="text-ink">{formatPrice(cart.total + ((cart.total / 100) > 200 ? 0 : 1500) + Math.round(cart.total * 0.19))}</span>
                 </div>
               </div>
 
               {/* Payment Methods Info */}
               <div className="text-center space-y-2">
-                <p className="text-sm text-text-secondary">Paga con USDC en Base</p>
+                <p className="text-sm text-muted">Paga con USDC en Base</p>
                 <div className="flex justify-center space-x-2">
-                  <div className="bg-cyber-blue/20 border border-cyber-blue/30 px-3 py-1 rounded text-xs font-medium text-cyber-blue">
+                  <div className="bg-surface border border-line px-3 py-1 rounded text-xs font-medium text-ink">
                     Base Network
                   </div>
-                  <div className="bg-cyber-purple/20 border border-cyber-purple/30 px-3 py-1 rounded text-xs font-medium text-cyber-purple">
+                  <div className="bg-surface border border-line px-3 py-1 rounded text-xs font-medium text-ink">
                     USDC
                   </div>
                 </div>
-                <p className="text-xs text-cyber-green pt-1">~2 segundos • Gas gratis</p>
+                <p className="text-xs text-ok pt-1">~2 segundos • Gas gratis</p>
               </div>
             </div>
           </div>

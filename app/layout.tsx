@@ -1,20 +1,29 @@
 import type { Metadata } from 'next';
-import { Inter, Poppins } from 'next/font/google';
+import localFont from 'next/font/local';
+import { Space_Grotesk, Inter } from 'next/font/google';
 import './globals.css';
 import { Providers } from './providers';
 import { CartProvider } from './contexts/CartContext';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 
-const inter = Inter({ 
+const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
-  variable: '--font-inter',
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-space-grotesk',
+  display: 'swap',
 });
 
-const poppins = Poppins({ 
+const inter = Inter({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800', '900'],
-  variable: '--font-poppins',
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const geistMono = localFont({
+  src: './fonts/GeistMonoVF.woff',
+  variable: '--font-geist-mono',
+  weight: '100 900',
 });
 
 export const metadata: Metadata = {
@@ -36,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" className={`${inter.variable} ${poppins.variable}`}>
+    <html lang="es" className={`${spaceGrotesk.variable} ${inter.variable} ${geistMono.variable}`}>
       <body className="font-sans antialiased">
         <Providers>
           <CartProvider>

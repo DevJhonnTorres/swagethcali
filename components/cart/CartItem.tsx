@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { Minus, Plus, Trash2 } from 'lucide-react';
+import { DashIcon, PlusIcon, TrashIcon } from '@primer/octicons-react';
 import { CartItem as CartItemType } from '@/app/types';
 import { useCart } from '@/app/contexts/CartContext';
 import { formatPrice } from '@/app/lib/utils';
@@ -24,9 +24,9 @@ export default function CartItem({ item }: CartItemProps) {
   };
 
   return (
-    <div className="flex items-center space-x-4 p-4 bg-bg-card/50 rounded-lg border border-eth-gray/20 hover:border-cyber-blue/30 transition-all">
+    <div className="flex items-center space-x-4 p-4 bg-white rounded-lg border border-line hover:border-ink transition-all">
       {/* Product Image */}
-      <div className="relative w-20 h-20 flex-shrink-0 rounded-lg overflow-hidden border border-eth-gray/20">
+      <div className="relative w-20 h-20 flex-shrink-0 rounded-lg overflow-hidden border border-line">
         <Image
           src={variant?.image || product.image}
           alt={product.name}
@@ -37,22 +37,22 @@ export default function CartItem({ item }: CartItemProps) {
 
       {/* Product Info */}
       <div className="flex-1 min-w-0">
-        <h3 className="font-heading font-semibold text-white truncate">
+        <h3 className="font-heading font-semibold text-ink truncate">
           {product.name}
         </h3>
         {variant && (
           <div className="space-y-1">
             {variant.size && (
-              <p className="text-sm text-cyber-blue font-medium">
+              <p className="text-sm text-ink font-medium">
                 Talla: {variant.size}
               </p>
             )}
             {variant.name && variant.name !== `Talla ${variant.size}` && (
-              <p className="text-sm text-text-secondary">Variante: {variant.name}</p>
+              <p className="text-sm text-muted">Variante: {variant.name}</p>
             )}
           </div>
         )}
-        <p className="text-lg font-heading font-bold text-cyber-blue">
+        <p className="text-lg font-heading font-medium text-ink">
           {formatPrice(price)}
         </p>
       </div>
@@ -61,25 +61,25 @@ export default function CartItem({ item }: CartItemProps) {
       <div className="flex items-center space-x-2">
         <button
           onClick={() => handleQuantityChange(quantity - 1)}
-          className="p-2 rounded-lg hover:bg-cyber-blue/20 border border-eth-gray/30 hover:border-cyber-blue transition-colors"
+          className="p-2 rounded-lg hover:bg-surface border border-line hover:border-ink transition-colors"
           disabled={quantity <= 1}
         >
-          <Minus className="w-4 h-4 text-cyber-blue" />
+          <DashIcon size={16} className="text-ink" />
         </button>
         
-        <span className="w-8 text-center font-heading font-medium text-white">{quantity}</span>
+        <span className="w-8 text-center font-heading font-medium text-ink">{quantity}</span>
         
         <button
           onClick={() => handleQuantityChange(quantity + 1)}
-          className="p-2 rounded-lg hover:bg-cyber-blue/20 border border-eth-gray/30 hover:border-cyber-blue transition-colors"
+          className="p-2 rounded-lg hover:bg-surface border border-line hover:border-ink transition-colors"
         >
-          <Plus className="w-4 h-4 text-cyber-blue" />
+          <PlusIcon size={16} className="text-ink" />
         </button>
       </div>
 
       {/* Total Price */}
       <div className="text-right">
-        <p className="font-heading font-bold text-cyber-blue">
+        <p className="font-heading font-medium text-ink">
           {formatPrice(price * quantity)}
         </p>
       </div>
@@ -87,9 +87,9 @@ export default function CartItem({ item }: CartItemProps) {
       {/* Remove Button */}
       <button
         onClick={() => removeFromCart(item.id)}
-        className="p-2 text-cyber-pink hover:bg-cyber-pink/20 rounded-lg transition-colors border border-cyber-pink/30"
+        className="p-2 text-red-700 hover:bg-surface rounded-lg transition-colors border border-line"
       >
-        <Trash2 className="w-4 h-4" />
+        <TrashIcon size={16} />
       </button>
     </div>
   );
