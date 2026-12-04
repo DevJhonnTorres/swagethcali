@@ -4,61 +4,59 @@ import { useCart } from '@/app/contexts/CartContext';
 import CartItem from '@/components/cart/CartItem';
 import CartSummary from '@/components/cart/CartSummary';
 import Link from 'next/link';
-import { ArrowLeft, ShoppingBag } from 'lucide-react';
+import { PageHeader } from '@/components/ui';
+import { ArrowLeftIcon, ArrowRightIcon, PackageIcon } from '@primer/octicons-react';
 
 export default function CartPage() {
   const { cart } = useCart();
 
   if (cart.items.length === 0) {
     return (
-      <div className="min-h-screen bg-brand-black relative flex flex-col">
-        <div className="cyber-grid"></div>
-        <div className="flex-grow flex items-center justify-center py-20 relative z-10">
-          <div className="text-center max-w-md mx-auto px-4">
-            <div className="w-24 h-24 bg-cyber-blue/20 border border-cyber-blue/30 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse-glow">
-              <ShoppingBag className="w-12 h-12 text-cyber-blue" />
+      <div className="min-h-screen bg-white">
+        <section className="relative overflow-hidden">
+          <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+          <div className="relative mx-auto flex max-w-[1200px] flex-col items-start px-5 py-24 md:px-12 md:py-32">
+            <div className="mb-8 flex h-14 w-14 items-center justify-center border border-line bg-white text-ink">
+              <PackageIcon size={24} />
             </div>
-            <h1 className="text-3xl font-heading font-bold text-cyber-blue mb-4">Tu carrito está vacío</h1>
-            <p className="text-text-secondary mb-8">
+            <h1 className="mb-4 font-display text-[clamp(32px,4.6vw,56px)] font-medium leading-[1.04] tracking-[-0.04em] text-ink">
+              Tu carrito está <em>vacío</em>
+            </h1>
+            <p className="mb-8 max-w-md text-[17px] leading-[1.7] text-muted">
               Agrega algunos productos increíbles de ETH Cali a tu carrito
             </p>
-            <Link
-              href="/catalog"
-              className="btn-primary inline-flex items-center space-x-2 hover:scale-105 transition-transform duration-200"
-            >
+            <Link href="/catalog" className="btn-primary">
               <span>Explorar Catálogo</span>
-              <ArrowLeft className="w-5 h-5" />
+              <ArrowRightIcon size={16} />
             </Link>
           </div>
-        </div>
+        </section>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-brand-black relative">
-      <div className="cyber-grid"></div>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
-        {/* Header */}
-        <div className="mb-8">
-          <Link
-            href="/catalog"
-            className="inline-flex items-center space-x-2 text-cyber-blue hover:text-cyber-purple mb-4 transition-colors"
-          >
-            <ArrowLeft className="w-5 h-5" />
-            <span>Continuar comprando</span>
-          </Link>
-          <h1 className="text-4xl font-heading font-bold text-white glitch" data-text="Carrito de Compras">Carrito de Compras</h1>
-          <p className="text-xl text-text-secondary">
-            Revisa tus productos antes de proceder al pago
-          </p>
-        </div>
+    <div className="min-h-screen bg-white">
+      <PageHeader
+        eyebrow="Carrito"
+        title="Carrito de"
+        titleItalic="compras."
+        subtitle="Revisa tus productos antes de proceder al pago"
+      />
+      <div className="mx-auto max-w-[1200px] px-5 py-10 md:px-12 md:py-14">
+        <Link
+          href="/catalog"
+          className="mb-8 inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.2em] text-label no-underline transition-colors hover:text-ink"
+        >
+          <ArrowLeftIcon size={14} />
+          <span>Continuar comprando</span>
+        </Link>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Cart Items */}
           <div className="lg:col-span-2">
-            <div className="bg-bg-card/80 backdrop-blur-sm rounded-xl shadow-lg border border-eth-gray/30 p-6">
-              <h2 className="text-xl font-heading font-semibold text-cyber-blue mb-6">
+            <div className="bg-white  rounded-xl  border border-line p-6">
+              <h2 className="text-xl font-heading font-semibold text-ink mb-6">
                 Productos ({cart.itemCount})
               </h2>
               
