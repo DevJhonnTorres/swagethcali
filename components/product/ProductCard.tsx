@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ShoppingCart, Heart, Eye } from 'lucide-react';
+import { HeartFillIcon, HeartIcon } from '@primer/octicons-react';
 import { Product } from '@/app/types';
 import { useCart } from '@/app/contexts/CartContext';
 import { formatPrice, calculateDiscount } from '@/app/lib/utils';
@@ -13,19 +13,12 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
-  const [isHovered, setIsHovered] = useState(false);
   const [isLiked, setIsLiked] = useState(false);
   const { addToCart } = useCart();
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    // Add cyberpunk animation effect
-    const button = e.currentTarget;
-    button.classList.add('animate-pulse-glow');
-    setTimeout(() => {
-      button.classList.remove('animate-pulse-glow');
-    }, 600);
     addToCart(product, 1);
   };
 
@@ -36,79 +29,56 @@ export default function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <div
-      className="group relative bg-bg-card/80 backdrop-blur-sm rounded-lg border border-eth-gray/30 overflow-hidden hover:border-cyber-blue/50 hover:shadow-lg hover:shadow-cyber-blue/20 hover:-translate-y-2 transition-all duration-500 animate-bounce-in"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      <Link href={`/products/${product.id}`}>
+    <div className="card-lift group relative flex h-full flex-col overflow-hidden border border-line bg-white">
+      <Link href={`/products/${product.id}`} className="flex h-full flex-col text-ink no-underline">
         {/* Image Container */}
-        <div className="relative aspect-square overflow-hidden">
+        <div className="relative aspect-square overflow-hidden border-b border-line bg-surface">
           <Image
             src={product.image}
             alt={product.name}
             fill
-            className="object-cover group-hover:scale-105 transition-transform duration-300"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
-          
+
           {/* Sale Badge */}
           {product.isOnSale && (
-            <div className="absolute top-3 left-3 bg-cyber-pink text-brand-black text-xs font-heading font-bold px-2 py-1 rounded animate-pulse-glow">
-              VENTA
+            <div className="absolute left-3 top-3 border border-ink bg-white px-2 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-ink">
+              Venta
             </div>
           )}
 
           {/* Like Button */}
           <button
             onClick={handleLike}
-            className={`absolute top-3 right-3 p-2 rounded transition-all duration-300 hover:scale-110 ${
-              isLiked
-                ? 'bg-cyber-pink text-brand-black animate-bounce-in'
-                : 'bg-bg-card/80 text-text-secondary hover:bg-cyber-blue hover:text-brand-black'
-            }`}
+            aria-label="Me gusta"
+            aria-pressed={isLiked}
+            className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center border border-line bg-white text-ink transition-colors hover:border-ink"
           >
-            <Heart className={`w-4 h-4 ${isLiked ? 'fill-current animate-pulse' : ''}`} />
+            {isLiked ? <HeartFillIcon size={16} /> : <HeartIcon size={16} />}
           </button>
-
-          {/* Quick Actions */}
-          <div
-            className={`absolute inset-0 bg-brand-black/70 flex items-center justify-center space-x-2 transition-all duration-500 ${
-              isHovered ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
-            }`}
-          >
-            <button className="bg-bg-card text-text-primary p-2 rounded hover:bg-cyber-blue hover:text-brand-black transition-all duration-300 hover:scale-110 animate-slide-in-left">
-              <Eye className="w-4 h-4" />
-            </button>
-            <button
-              onClick={handleAddToCart}
-              className="bg-cyber-blue text-brand-black p-2 rounded hover:bg-cyber-pink transition-all duration-300 hover:scale-110 animate-slide-in-right"
-            >
-              <ShoppingCart className="w-4 h-4" />
-            </button>
-          </div>
         </div>
 
         {/* Product Info */}
-        <div className="p-4">
-          <h3 className="font-heading font-bold text-text-primary mb-2 line-clamp-2">
+        <div className="flex flex-1 flex-col p-5">
+          <h3 className="mb-2 line-clamp-2 font-display text-[20px] font-medium leading-[1.15] tracking-[-0.03em] text-ink">
             {product.name}
           </h3>
-          
-          <p className="text-sm text-text-secondary mb-3 line-clamp-2 font-body">
+
+          <p className="mb-4 line-clamp-2 text-[14px] leading-[1.6] text-muted">
             {product.description}
           </p>
 
           {/* Price */}
-          <div className="flex items-center space-x-2 mb-3">
-            <span className="text-lg font-heading font-bold text-cyber-blue">
+          <div className="mb-4 flex flex-wrap items-center gap-2">
+            <span className="font-display text-[22px] font-medium tracking-[-0.03em] text-ink">
               {formatPrice(product.price)}
             </span>
             {product.originalPrice && (
               <>
-                <span className="text-sm text-text-secondary line-through">
+                <span className="text-sm text-dim line-through">
                   {formatPrice(product.originalPrice)}
                 </span>
-                <span className="text-xs bg-cyber-pink text-brand-black px-2 py-1 rounded font-heading font-bold">
+                <span className="border border-line px-2 py-0.5 font-mono text-[11px] text-ink">
                   -{calculateDiscount(product.originalPrice, product.price)}%
                 </span>
               </>
@@ -117,11 +87,11 @@ export default function ProductCard({ product }: ProductCardProps) {
 
           {/* Tags */}
           {product.tags.length > 0 && (
-            <div className="flex flex-wrap gap-1 mb-3">
+            <div className="mb-4 flex flex-wrap gap-1.5">
               {product.tags.slice(0, 2).map((tag) => (
                 <span
                   key={tag}
-                  className="text-xs bg-eth-gray/20 text-text-secondary px-2 py-1 rounded font-body"
+                  className="border border-line bg-surface px-2 py-1 font-mono text-[11px] text-label"
                 >
                   {tag}
                 </span>
@@ -130,23 +100,24 @@ export default function ProductCard({ product }: ProductCardProps) {
           )}
 
           {/* Stock Status */}
-          <div className="flex items-center justify-between">
+          <div className="mt-auto flex items-center justify-between border-t border-line pt-4">
             <span
-              className={`text-xs font-body font-medium ${
-                product.inStock ? 'text-cyber-blue' : 'text-cyber-pink'
+              className={`inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] ${
+                product.inStock ? 'text-ink' : 'text-red-700'
               }`}
             >
+              {product.inStock && <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-ok" aria-hidden="true" />}
               {product.inStock ? 'EN STOCK' : 'AGOTADO'}
             </span>
-            
-                {product.inStock && (
-                  <button
-                    onClick={handleAddToCart}
-                    className="text-sm bg-cyber-blue text-brand-black px-3 py-1 rounded hover:bg-cyber-pink hover:scale-105 transition-all duration-300 font-heading font-bold animate-bounce-in"
-                  >
-                    AGREGAR
-                  </button>
-                )}
+
+            {product.inStock && (
+              <button
+                onClick={handleAddToCart}
+                className="border border-ink bg-ink px-4 py-2 text-[14px] font-medium text-white transition-colors hover:bg-[#262626]"
+              >
+                AGREGAR
+              </button>
+            )}
           </div>
         </div>
       </Link>
