@@ -2,10 +2,10 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-// import { ConnectButton } from '@coinbase/onchainkit';
-import { ShoppingCart, Menu, X, Search } from 'lucide-react';
+import { PackageIcon, SearchIcon, ThreeBarsIcon, XIcon } from '@primer/octicons-react';
 import { useCart } from '@/app/contexts/CartContext';
 import { NAVIGATION_ITEMS, SOCIAL_LINKS } from '@/app/lib/constants';
+import { Wordmark } from '@/components/ui';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -13,24 +13,21 @@ export default function Header() {
   const { cart } = useCart();
 
   return (
-    <header className="bg-brand-black/95 backdrop-blur-sm border-b border-eth-gray/30 sticky top-0 z-50">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Logo */}
-          <Link href="/" className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-cyber-blue rounded flex items-center justify-center">
-              <span className="text-brand-black font-heading font-black text-lg">E</span>
-            </div>
-            <span className="text-2xl font-heading font-black text-text-primary">ETH Cali Merch</span>
-          </Link>
+    <header className="sticky top-0 z-50 border-b border-line bg-white">
+      <div className="mx-auto flex h-[84px] max-w-[1200px] items-center justify-between px-5 md:px-12">
+        {/* Logo */}
+        <Link href="/" className="no-underline" aria-label="ETH Cali Merch inicio">
+          <Wordmark />
+        </Link>
 
+        <div className="flex items-center gap-2 md:gap-9">
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden items-center gap-9 md:flex" aria-label="Principal">
             {NAVIGATION_ITEMS.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
-                className="text-text-secondary hover:text-cyber-blue font-body font-medium transition-colors uppercase tracking-wide"
+                className="py-1 text-[15px] text-muted no-underline transition-colors duration-200 hover:text-ink"
               >
                 {item.name}
               </Link>
@@ -38,106 +35,115 @@ export default function Header() {
           </nav>
 
           {/* Right side actions */}
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center gap-2 md:gap-3">
             {/* Search */}
             <button
               onClick={() => setIsSearchOpen(!isSearchOpen)}
-              className="p-2 text-text-secondary hover:text-cyber-blue transition-colors"
+              aria-label="Buscar"
+              className="flex h-11 w-11 items-center justify-center border border-line bg-white text-ink transition-colors hover:border-ink"
             >
-              <Search className="w-5 h-5" />
+              <SearchIcon size={16} />
             </button>
 
             {/* Cart */}
             <Link
               href="/cart"
-              className="relative p-2 text-text-secondary hover:text-cyber-blue transition-colors"
+              aria-label="Carrito"
+              className="relative flex h-11 items-center gap-2 border border-line bg-white px-3.5 text-ink no-underline transition-colors hover:border-ink"
             >
-              <ShoppingCart className="w-5 h-5" />
+              <PackageIcon size={16} />
+              <span className="hidden font-mono text-[12px] uppercase tracking-[0.2em] sm:inline">Carrito</span>
               {cart.itemCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-cyber-blue text-brand-black text-xs rounded-full w-5 h-5 flex items-center justify-center font-heading font-bold">
+                <span className="flex h-5 min-w-[20px] items-center justify-center bg-ink px-1 font-mono text-[11px] text-white">
                   {cart.itemCount}
                 </span>
               )}
             </Link>
 
             {/* Connect Wallet - Temporalmente deshabilitado */}
-            <button className="btn-secondary text-sm px-4 py-2">
+            <button className="btn-secondary hidden !px-5 !py-2.5 md:inline-flex">
               Conectar Wallet
             </button>
 
             {/* Mobile menu button */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden p-2 text-secondary-600 hover:text-primary-600 transition-colors"
+              aria-label={isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+              aria-expanded={isMenuOpen}
+              className="flex h-11 w-11 items-center justify-center border border-line bg-white text-ink md:hidden"
             >
-              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {isMenuOpen ? <XIcon size={18} /> : <ThreeBarsIcon size={18} />}
             </button>
           </div>
         </div>
+      </div>
 
-        {/* Search Bar */}
-        {isSearchOpen && (
-          <div className="py-4 border-t border-eth-gray/30">
+      {/* Search Bar */}
+      {isSearchOpen && (
+        <div className="border-t border-line bg-white">
+          <div className="mx-auto max-w-[1200px] px-5 py-4 md:px-12">
             <div className="relative">
               <input
                 type="text"
                 placeholder="Buscar productos..."
-                className="w-full px-4 py-2 pl-10 bg-bg-card/50 border border-eth-gray/30 rounded text-text-primary placeholder-text-secondary focus:ring-2 focus:ring-cyber-blue focus:border-cyber-blue focus:outline-none font-body"
+                className="w-full border border-line bg-white py-3 pl-11 pr-4 text-[15px] text-ink placeholder-dim focus:border-ink focus:outline-none"
               />
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-text-secondary" />
+              <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-dim">
+                <SearchIcon size={16} />
+              </span>
             </div>
           </div>
-        )}
+        </div>
+      )}
 
-        {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <div className="md:hidden py-4 border-t border-secondary-200">
-            <nav className="flex flex-col space-y-4">
-              {NAVIGATION_ITEMS.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className="text-secondary-700 hover:text-primary-600 font-medium transition-colors"
-                  onClick={() => setIsMenuOpen(false)}
+      {/* Mobile Navigation */}
+      {isMenuOpen && (
+        <div className="border-t border-line bg-white md:hidden">
+          <nav className="flex flex-col" aria-label="Móvil">
+            {NAVIGATION_ITEMS.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                className="border-b border-line px-5 py-4 font-display text-[22px] tracking-[-0.02em] text-ink no-underline hover:bg-surface"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {item.name}
+              </Link>
+            ))}
+
+            {/* Social Links */}
+            <div className="p-5">
+              <p className="mb-3 font-mono text-[12px] uppercase tracking-[0.25em] text-label">Síguenos</p>
+              <div className="flex gap-5">
+                <a
+                  href={SOCIAL_LINKS.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[15px] text-muted no-underline transition-colors hover:text-ink"
                 >
-                  {item.name}
-                </Link>
-              ))}
-              
-              {/* Social Links */}
-              <div className="pt-4 border-t border-secondary-200">
-                <p className="text-sm text-secondary-500 mb-2">Síguenos</p>
-                <div className="flex space-x-4">
-                  <a
-                    href={SOCIAL_LINKS.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-secondary-600 hover:text-primary-600 transition-colors"
-                  >
-                    Instagram
-                  </a>
-                  <a
-                    href={SOCIAL_LINKS.twitter}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-secondary-600 hover:text-primary-600 transition-colors"
-                  >
-                    Twitter
-                  </a>
-                  <a
-                    href={SOCIAL_LINKS.discord}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-secondary-600 hover:text-primary-600 transition-colors"
-                  >
-                    Discord
-                  </a>
-                </div>
+                  Instagram
+                </a>
+                <a
+                  href={SOCIAL_LINKS.twitter}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[15px] text-muted no-underline transition-colors hover:text-ink"
+                >
+                  Twitter
+                </a>
+                <a
+                  href={SOCIAL_LINKS.discord}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[15px] text-muted no-underline transition-colors hover:text-ink"
+                >
+                  Discord
+                </a>
               </div>
-            </nav>
-          </div>
-        )}
-      </div>
+            </div>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
